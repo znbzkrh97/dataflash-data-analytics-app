@@ -252,7 +252,7 @@ def upload_and_load_file():
             df, sep, enc, first_line = load_csv_txt_file(uploaded_file)
             st.success(f"File loaded — separator: `{sep}` — encoding: `{enc}`")
 
-        df = df.apply(pd.to_numeric, errors="ignore")
+        df = df.apply(lambda col: pd.to_numeric(col, errors='coerce').fillna(col) if col.dtype == 'object' else col)
         return df, uploaded_file
 
     except Exception as e:
